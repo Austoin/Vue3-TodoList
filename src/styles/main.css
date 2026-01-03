@@ -1,0 +1,512 @@
+/* ==========================================
+   Newsprint Design System
+   报纸印刷风格设计系统
+   ========================================== */
+
+/* Google Fonts - 衬线字体 */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ==========================================
+   CSS Variables - Newsprint Theme
+   ========================================== */
+:root {
+  /* 颜色系统 - 报纸配色 */
+  --bg-primary: #faf9f6;        /* 米白色纸张背景 */
+  --bg-secondary: #f5f4f1;      /* 稍深的纸张色 */
+  --bg-tertiary: #efeee9;       /* 更深的纸张色 */
+  --bg-card: #ffffff;           /* 纯白卡片 */
+  --bg-elevated: #ffffff;       /* 提升的背景 */
+  --bg-nav: #1a1a1a;            /* 深色导航栏 */
+  
+  /* 文字颜色 */
+  --text-primary: #1a1a1a;      /* 主要文字 - 深黑 */
+  --text-secondary: #4a4a4a;    /* 次要文字 */
+  --text-tertiary: #6a6a6a;     /* 第三级文字 */
+  --text-muted: #8a8a8a;        /* 弱化文字 */
+  --text-inverse: #ffffff;      /* 反色文字 */
+  
+  /* 强调色 */
+  --primary-color: #1a1a1a;     /* 主色 - 黑色 */
+  --primary-hover: #333333;     /* 主色悬停 */
+  --accent-color: #c41e3a;      /* 强调色 - 报纸红 */
+  --accent-light: #e8d5d8;      /* 浅红色背景 */
+  --success-color: #2d5a27;     /* 成功色 - 深绿 */
+  --success-light: #e8f0e7;     /* 浅绿背景 */
+  --warning-color: #8b6914;     /* 警告色 */
+  --warning-light: #f5f0e1;     /* 浅黄背景 */
+  --error-color: #c41e3a;       /* 错误色 */
+  
+  /* 边框 */
+  --border-color: #d4d3cf;      /* 主边框色 */
+  --border-light: #e8e7e3;      /* 浅边框 */
+  --border-dark: #1a1a1a;       /* 深边框 */
+  
+  /* 阴影 - 报纸风格使用边框而非阴影 */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 8px 16px rgba(0, 0, 0, 0.12);
+  
+  /* 圆角 - 报纸风格使用较小圆角 */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
+  --radius-full: 9999px;
+  
+  /* 字体 */
+  --font-serif: 'Playfair Display', 'Source Serif 4', 'Georgia', 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'SF Mono', 'Monaco', 'Consolas', monospace;
+  
+  /* 过渡 */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow: 0.4s ease;
+  
+  /* 间距 */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+}
+
+/* ==========================================
+   Base Styles
+   ========================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ==========================================
+   Typography - 报纸排版
+   ========================================== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 900;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+p {
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* 首字下沉效果 */
+.drop-cap::first-letter {
+  font-family: var(--font-serif);
+  font-size: 4rem;
+  font-weight: 700;
+  float: left;
+  line-height: 0.8;
+  margin-right: 0.5rem;
+  margin-top: 0.1rem;
+  color: var(--accent-color);
+}
+
+/* 标签样式 */
+.label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-tertiary);
+}
+
+.label-accent {
+  color: var(--accent-color);
+}
+
+/* ==========================================
+   Links
+   ========================================== */
+a {
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--accent-color);
+}
+
+/* ==========================================
+   Buttons - 报纸风格按钮
+   ========================================== */
+button {
+  font-family: var(--font-sans);
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-size: inherit;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.btn-primary {
+  background: var(--primary-color);
+  color: var(--text-inverse);
+  border: 2px solid var(--primary-color);
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border: 2px solid var(--border-dark);
+}
+
+.btn-secondary:hover {
+  background: var(--text-primary);
+  color: var(--text-inverse);
+}
+
+.btn-accent {
+  background: var(--accent-color);
+  color: var(--text-inverse);
+  border: 2px solid var(--accent-color);
+}
+
+.btn-accent:hover {
+  background: #a31830;
+  border-color: #a31830;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.btn-ghost:hover {
+  border-color: var(--border-dark);
+  color: var(--text-primary);
+}
+
+/* ==========================================
+   Cards - 报纸卡片
+   ========================================== */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.card:hover {
+  border-color: var(--border-dark);
+}
+
+.card-bordered {
+  border: 2px solid var(--border-dark);
+}
+
+.card-elevated {
+  box-shadow: var(--shadow-md);
+}
+
+/* ==========================================
+   Forms - 表单元素
+   ========================================== */
+input, textarea, select {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  transition: all var(--transition-fast);
+  width: 100%;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--border-dark);
+  box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.1);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* ==========================================
+   Dividers - 分隔线
+   ========================================== */
+.divider {
+  height: 1px;
+  background: var(--border-color);
+  margin: var(--spacing-lg) 0;
+}
+
+.divider-thick {
+  height: 3px;
+  background: var(--border-dark);
+}
+
+.divider-double {
+  height: 4px;
+  border-top: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
+  background: transparent;
+}
+
+/* ==========================================
+   Badges - 徽章
+   ========================================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: var(--radius-sm);
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+.badge-accent {
+  background: var(--accent-color);
+  color: var(--text-inverse);
+}
+
+.badge-success {
+  background: var(--success-light);
+  color: var(--success-color);
+}
+
+.badge-outline {
+  background: transparent;
+  border: 1px solid var(--border-dark);
+  color: var(--text-primary);
+}
+
+/* ==========================================
+   Progress - 进度条
+   ========================================== */
+.progress-bar {
+  height: 6px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary-color);
+  border-radius: var(--radius-full);
+  transition: width 0.3s ease;
+}
+
+.progress-accent .progress-fill {
+  background: var(--accent-color);
+}
+
+/* ==========================================
+   Utilities
+   ========================================== */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.font-serif { font-family: var(--font-serif); }
+.font-sans { font-family: var(--font-sans); }
+
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-muted { color: var(--text-muted); }
+.text-accent { color: var(--accent-color); }
+.text-success { color: var(--success-color); }
+
+.bg-primary { background: var(--bg-primary); }
+.bg-card { background: var(--bg-card); }
+.bg-accent { background: var(--accent-color); }
+
+.uppercase {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.border-bottom {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.border-top {
+  border-top: 1px solid var(--border-color);
+}
+
+/* ==========================================
+   Animations
+   ========================================== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.3s ease;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.2s ease;
+}
+
+/* ==========================================
+   Scrollbar - 滚动条
+   ========================================== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ==========================================
+   App Layout
+   ========================================== */
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-container {
+  flex: 1;
+  padding: var(--spacing-lg);
+  padding-bottom: calc(70px + var(--spacing-lg));
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ==========================================
+   Responsive
+   ========================================== */
+@media (max-width: 768px) {
+  html {
+    font-size: 15px;
+  }
+  
+  h1 {
+    font-size: 2rem;
+  }
+  
+  h2 {
+    font-size: 1.5rem;
+  }
+  
+  .app-container {
+    padding: var(--spacing-md);
+    padding-bottom: calc(70px + var(--spacing-md));
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 14px;
+  }
+  
+  h1 {
+    font-size: 1.75rem;
+  }
+}
